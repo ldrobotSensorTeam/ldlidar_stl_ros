@@ -4,7 +4,9 @@ project(ldlidar_stl_ros)
 ## Compile as C++11, supported in ROS Kinetic and newer
 set (IS_WARLL "OFF") # "ON" or "OFF"
 if(${IS_WARLL} MATCHES "OFF")
-  set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+  set(CMAKE_CXX_EXTENSIONS OFF)
   message(STATUS "optional:-std=c++11")
 else()
   set(CMAKE_CXX_FLAGS "-std=c++11 -Wall -Wextra ${CMAKE_CXX_FLAGS}")
