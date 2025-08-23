@@ -5,6 +5,7 @@
 >此SDK仅适用于深圳乐动机器人有限公司销售的激光雷达产品，产品型号为:
 > - LDROBOT LiDAR LD06
 > - LDROBOT LiDAR LD19
+> - LDROBOT LiDAR STL-27L
 ## 0. 获取雷达的ROS功能包
 ```bash
 cd ~
@@ -14,8 +15,6 @@ mkdir -p ldlidar_ros_ws/src
 cd ldlidar_ros_ws/src
 
 git clone  https://github.com/ldrobotSensorTeam/ldlidar_stl_ros.git
-# 或者
-git clone  https://gitee.com/ldrobotSensorTeam/ldlidar_stl_ros.git
 ```
 
 ## 1. 系统设置
@@ -129,6 +128,17 @@ catkin_make
   roslaunch ldlidar_stl_ros viewer_ld19_noetic.launch
   ```
 
+- 产品型号为 LDROBOT LiDAR STL-27L
+  - 启动stl27l lidar node:
+  ``` bash
+  roslaunch ldlidar_stl_ros stl27l.launch
+  ```
+  - 启动stl27l lidar node并显示激光数据在Rviz上:
+  ``` bash
+    # if ROS_DISTRO in 'noetic' or 'one'
+  roslaunch ldlidar_stl_ros viewer_stl27l_noetic.launch
+  ```
+
 ##   4. 测试
 
 > 代码支持ubuntu16.04 ROS kinetic、ubuntu18.04 ROS melodic、ubuntu20.04 ROS noetic版本下测试，使用rviz可视化。
@@ -142,6 +152,7 @@ rviz
 > This SDK is only applicable to the LiDAR products sold by Shenzhen LDROBOT Co., LTD. The product models are :
 > - LDROBOT LiDAR LD06
 > - LDROBOT LiDAR LD19
+> - LDROBOT LiDAR STL-27L
 ## step0: get LiDAR ROS Package
 ```bash
 cd ~
@@ -151,8 +162,6 @@ mkdir -p ldlidar_ros_ws/src
 cd ldlidar_ros_ws/src
 
 git clone  https://github.com/ldrobotSensorTeam/ldlidar_stl_ros.git
-# or
-git clone  https://gitee.com/ldrobotSensorTeam/ldlidar_stl_ros.git
 ```
 ## step 1: system setup
 - Connect the LiDAR to your system motherboard via an onboard serial port or usB-to-serial module (for example, CP2102 module).
@@ -268,9 +277,19 @@ catkin_make
   roslaunch ldlidar_stl_ros viewer_ld19_noetic.launch
   ```
 
+- The product is LDROBOT LiDAR STL-27L
+  - start stl27l lidar node:
+  ``` bash
+  roslaunch ldlidar_stl_ros stl27l.launch
+  ```
+  - start stl27l lidar node and show on the Rviz2:
+  ``` bash
+  roslaunch ldlidar_stl_ros viewer_stl27l_noetic.launch
+  ```
+
 ## step 4: test
 
-> The code was tested under ubuntu16.04 ROS kinetic、ubuntu18.04 ROS melodic、ubuntu20.04 ROS noetic, using rviz visualization.
+> The code was tested under ubuntu16.04 ROS kinetic、ubuntu18.04 ROS melodic、ubuntu20.04 ROS noetic, ubuntu22.04 ROS one, using rviz visualization.
 
 - new a terminal (Ctrl + Alt + T) and use Rviz tool,open the rviz config file below the rviz folder of the readme file directory
 ```bash
